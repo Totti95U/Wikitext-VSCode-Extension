@@ -1,17 +1,41 @@
 <!-- markdownlint-disable MD033 -->
 # Wikitext Markup Language Support Extension for Visual Studio Code
 
-[![VSMarket: wikitext extension](https://vsmarketplacebadges.dev/version-short/rowewilsonfrederiskholme.wikitext.webp?color=blueviolet&logo=visual-studio-code&style=?style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=RoweWilsonFrederiskHolme.wikitext)
-[![Open VSX: wikitext extension](https://img.shields.io/open-vsx/v/RoweWilsonFrederiskHolme/Wikitext?color=purple&label=Open%20VSX)](https://open-vsx.org/extension/RoweWilsonFrederiskHolme/wikitext)
-[![GitHub: wikitext extension](https://img.shields.io/badge/GitHub-wikitext-lightgray)](https://github.com/Frederisk/Wikitext-VSCode-Extension)
-[![Toolhub: wikitext extension](https://img.shields.io/badge/Toolhub-wikitext_extension-36C)](https://toolhub.wikimedia.org/tools/wikitext-vscode-extension)
+This is a forked version of the original [Wikitext Markup Language Support Extension for Visual Studio Code](https://github.com/Frederisk/Wikitext-VSCode-Extension), which is a Visual Studio Code Extension that provides support for Wikitext Markup language. This forked version adds some new features and improvements to the original extension, such as math render in preview and auto preview refreshing.
 
-[![Build](https://github.com/Frederisk/Wikitext-VSCode-Extension/actions/workflows/build-test.yaml/badge.svg)](https://github.com/Frederisk/Wikitext-VSCode-Extension/actions/workflows/build-test.yaml)
-[![GitHub Actions CodeQL](https://github.com/Frederisk/Wikitext-VSCode-Extension/actions/workflows/codeql-analysis.yml/badge.svg/)](https://github.com/Frederisk/Wikitext-VSCode-Extension/actions?query=workflow%3ACodeQL)
-[![CodeFactor Status](https://www.codefactor.io/repository/github/frederisk/wikitext-vscode-extension/badge)](https://www.codefactor.io/repository/github/frederisk/wikitext-vscode-extension)
+## New features and improvements
 
-[![@mastodon.social@rwfholme](https://img.shields.io/badge/mastodon.social-%40rwfholme-66F)](https://mastodon.social/@rwfholme)
-[![Patreon Donate](https://img.shields.io/badge/donate-patreon-orange)](https://www.patreon.com/rwfholme)
+### Math render in preview
+
+<img alt="" src="https://github.com/user-attachments/assets/449065c2-fddc-4636-8ee1-d897afc5afe7" width="768">
+
+The original extension does not support math render in preview, but this forked version supports it by using [MathJax](https://www.mathjax.org/#gettingstarted). You can write math formulas in Wikitext and they will be rendered correctly in the preview.
+
+To use this feature, you need to enable `Wikitext: Enable JavaScript` and `Wikitext: Enable Math Jax` in settings, and then you can write math formulas in your Wikitext files.
+
+You can change dilimiters of math formulas in settings, the default delimiters are `$$...$$` and `\[...\]` for block math and `$...$` and `\(...\)` for inline math.
+
+| Delimiter Type | Delimiter |
+| --- | --- |
+| default | block: `$$...$$` or `\[...\]`<br>inline: `$...$` or `\(...\)` |
+| ams-only | block: `\[...\]`<br>inline: `\(...\)` |
+| extended | block: `$$...$$` or `\[...\]`<br>inline: `$...$` or `\(...\)` or `\|...\|` |
+
+### Auto preview refreshing
+
+The original extension does not support auto preview refreshing, but this forked version supports it. When you save your Wikitext file, the preview will be automatically refreshed to show the latest changes.
+
+You can choose preview update mode in settings. The default mode is `onSave`, which means the preview will be refreshed when you save the file. You can also choose `onChange`, which means the preview will be refreshed when you type in the file, but this may cause performance issues for large files. Of course, you can also choose `manual`, which means the preview will only be refreshed when you click the refresh button in the preview.
+
+| Update Mode | Description |
+| --- | --- |
+| onSave | Refresh the preview when you save the file. |
+| onChange | Refresh the preview when you type in the file. |
+| manual | Never refresh the preview automatically. |
+
+---
+
+# Original description
 
 This Visual Studio Code Extension provides support of Wikitext Markup language. With this extension, you can more easily discover your grammatical problems through the marked and styled text. The plugin is based on MediaWiki's Wikitext standard, but the rules are somewhat stricter, which helps users write text that is easier to read and maintain.
 
