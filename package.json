@@ -1,26 +1,26 @@
 {
-  "name": "wikitext",
-  "displayName": "Wikitext",
+  "name": "wikitext_totti95u",
+  "displayName": "Wikitext with MathJax Support",
   "description": "Wikitext is a document written in a wiki markup language. This extension provides functional support for the Wikitext language with MediaWiki such as Wikipedia.",
-  "version": "4.0.2",
-  "publisher": "RoweWilsonFrederiskHolme",
+  "version": "4.0.2+totti95u.1",
+  "publisher": "Totti95U",
   "license": "SEE LICENSE IN LICENSE.txt",
   "author": {
-    "name": "Rowe Wilson Frederisk Holme",
-    "email": "frederisk@outlook.com",
-    "url": "https://twitter.com/rwfholme"
+    "name": "Totti95U",
+    "email": "u.mitomayu984@gmail.com",
+    "url": "https://github.com/Totti95U"
   },
-  "homepage": "https://github.com/Frederisk/Wikitext-VSCode-Extension/blob/master/README.md",
+  "homepage": "https://github.com/Totti95U/Wikitext-VSCode-Extension/blob/master/README.md",
   "icon": "media/wikitext-icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Frederisk/Wikitext-VSCode-Extension.git"
+    "url": "https://github.com/Totti95U/Wikitext-VSCode-Extension.git"
   },
   "bugs": {
-    "url": "https://github.com/Frederisk/Wikitext-VSCode-Extension/issues",
-    "email": "frederisk@outlook.com"
+    "url": "https://github.com/Totti95U/Wikitext-VSCode-Extension/issues",
+    "email": "u.mitomayu984@gmail.com"
   },
-  "qna": "https://github.com/Frederisk/Wikitext-VSCode-Extension/discussions/categories/q-a",
+  "qna": "https://github.com/Totti95U/Wikitext-VSCode-Extension/discussions/categories/q-a",
   "engines": {
     "vscode": "^1.64.0"
   },
