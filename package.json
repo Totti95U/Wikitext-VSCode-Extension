@@ -213,6 +213,28 @@
           "description": "Enable Previewer's JS support. This feature may affect the performance of VSCode and introduce potential security risks.",
           "default": false
         },
+        "wikitext.previewUpdateMode": {
+          "type": "string",
+          "default": "onSave",
+          "enum": [
+            "manual",
+            "onSave",
+            "onChange"
+          ],
+          "enumDescriptions": [
+            "Update preview only when manually triggering the preview command",
+            "Update preview when the document is saved",
+            "Update preview automatically as you type (with debounce)"
+          ],
+          "markdownDescription": "Controls how the preview updates. Similar to Markdown preview behavior."
+        },
+        "wikitext.previewUpdateDelay": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "Delay in milliseconds before updating the preview when 'onChange' mode is enabled. This helps reduce API calls while typing."
+        },
         "wikitext.articlePath": {
           "type": "string",
           "markdownDescription": "Set the basic path to obtain the article. please check the `Special:Version` page of your site (No need for `$1`).",
@@ -290,6 +312,21 @@
             "TeX input, CommonHTML output"
           ],
           "markdownDescription": "MathJax output format configuration. See [MathJax documentation](https://docs.mathjax.org/en/latest/web/configuration.html) for more details."
+        },
+        "wikitext.mathJaxDelimiters": {
+          "type": "string",
+          "default": "default",
+          "enum": [
+            "default",
+            "ams-only",
+            "extended"
+          ],
+          "enumDescriptions": [
+            "Standard delimiters: $ ... $ for inline, $$ ... $$ for display, and \\( ... \\) / \\[ ... \\] variants",
+            "AMS delimiters only: \\( ... \\) for inline, \\[ ... \\] for display",
+            "Extended delimiters: all standard delimiters plus single | for display math"
+          ],
+          "description": "Choose the MathJax delimiters to use for math expressions in Wikitext"
         }
       }
     }
