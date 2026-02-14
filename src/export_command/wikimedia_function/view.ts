@@ -124,10 +124,26 @@ export async function showViewer(currentPanel: vscode.WebviewPanel | string, vie
 
         const style = `<style>${config.get("previewCssStyle")}</style>`;
 
+        // Add MathJax script if enabled
+        const enableMathJax = config.get("enableMathJax") as boolean;
+        const mathJaxConfig = config.get("mathJaxConfig") as string;
+
         const htmlHead: string = re.parse.headhtml?.["*"]?.replace("<head>", "<head>" + baseElem + style) ?? `<!DOCTYPE html><html><head>${baseElem + style}</head><body>`;
         const htmlText: string = re.parse.text?.["*"] ?? '';
         const htmlCategories: string = re.parse.categorieshtml?.["*"] ? "<hr />" + re.parse.categorieshtml?.["*"] : "";
-        const htmlEnd = "</body></html>";
+        
+        // Place MathJax script before closing body tag
+        const mathJaxScript = enableMathJax ? `<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/${mathJaxConfig}.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\\\(', '\\\\)']],
+    displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>` : '';
+        const htmlEnd = mathJaxScript + `</body></html>`;
 
         const html: string = htmlHead + htmlText + htmlCategories + htmlEnd;
 

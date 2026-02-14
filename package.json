@@ -270,6 +270,26 @@
           "type": "boolean",
           "default": true,
           "markdownDescription": "Force update WikiParser's [Article Path](#wikiparser.articlePath) every time WikiParser Server is started."
+        },
+        "wikitext.enableMathJax": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable MathJax to render LaTeX mathematical formulas in the preview. MathJax requires JavaScript to be enabled."
+        },
+        "wikitext.mathJaxConfig": {
+          "type": "string",
+          "default": "tex-mml-chtml",
+          "enum": [
+            "tex-mml-chtml",
+            "tex-svg",
+            "tex-chtml"
+          ],
+          "enumDescriptions": [
+            "TeX input, MathML and CommonHTML output",
+            "TeX input, SVG output",
+            "TeX input, CommonHTML output"
+          ],
+          "markdownDescription": "MathJax output format configuration. See [MathJax documentation](https://docs.mathjax.org/en/latest/web/configuration.html) for more details."
         }
       }
     }
@@ -323,14 +343,14 @@
     "stream-browserify": "^3.0.0",
     "stream-http": "^3.2.0",
     "tls-browserify": "^0.2.2",
-    "ts-loader": "^9.2.3",
+    "ts-loader": "^9.5.1",
     "tslib": "^2.6.3",
     "typescript": "^5.6.0",
     "url": "^0.11.0",
     "vm-browserify": "^1.1.2",
     "vscode-languageclient": "^9.0.1",
-    "webpack": "^5.94.0",
-    "webpack-cli": "^5.1.0"
+    "webpack": "^5.96.1",
+    "webpack-cli": "^5.1.4"
   },
   "dependencies": {
     "cheerio": "^1.0.0-rc.9",
