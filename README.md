@@ -7,7 +7,7 @@ This is a forked version of the original [Wikitext Markup Language Support Exten
 
 ### Math render in preview
 
-<img alt="" src="https://github.com/user-attachments/assets/449065c2-fddc-4636-8ee1-d897afc5afe7" width="768">
+<img alt="" src="https://github.com/Totti95U/Wikitext-VSCode-Extension/blob/assets/assets/math-render.png?raw=true" width="768">
 
 The original extension does not support math render in preview, but this forked version supports it by using [MathJax](https://www.mathjax.org/#gettingstarted). You can write math formulas in Wikitext and they will be rendered correctly in the preview.
 
