@@ -3,6 +3,15 @@
 
 This is a forked version of the original [Wikitext Markup Language Support Extension for Visual Studio Code](https://github.com/Frederisk/Wikitext-VSCode-Extension), which is a Visual Studio Code Extension that provides support for Wikitext Markup language. This forked version adds some new features and improvements to the original extension, such as math render in preview and auto preview refreshing.
 
+## How to install this extension
+
+This forked version is not published on the Visual Studio Marketplace, but you can install it manually by downloading the `.vsix` file from the [releases page](https://github.com/Totti95U/Wikitext-VSCode-Extension/releases). After downloading the `.vsix` file, you can install it by following these steps:
+
+1. Open Visual Studio Code.
+2. Press `Ctrl + Shift + P` to open the command palette.
+3. Type `Extensions: Install from VSIX...` and select it.
+4. Select the downloaded `.vsix` file and click `Install`.
+
 ## New features and improvements
 
 ### Math render in preview
