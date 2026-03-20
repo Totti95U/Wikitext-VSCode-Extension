@@ -11,9 +11,11 @@ import { baseUriProcess } from './export_command/uri_function/uri';
 import { addWebCiteFactory } from './export_command/cite_function/web';
 import { WikitextCommandRegistrar } from './export_command/commandRegistrar';
 import { client, restartLspFactory } from './export_command/vscode_function/wikiparser';
+import { registerMathDelimiterHighlighter } from './export_command/vscode_function/mathDelimiterHighlight';
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
     console.log("Wikitext Extension is active.");
+    registerMathDelimiterHighlighter(context);
     // extensionContext = context;
     // URI
     context.subscriptions.push(vscode.window.registerUriHandler({ handleUri: baseUriProcess }));

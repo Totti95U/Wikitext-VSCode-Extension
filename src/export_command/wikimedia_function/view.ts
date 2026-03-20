@@ -339,10 +339,6 @@ export async function showViewer(currentPanel: vscode.WebviewPanel | string, vie
                 inlineMath = [['\\(', '\\)']];
                 displayMath = [['\\[', '\\]']];
                 break;
-            case "extended":
-                inlineMath = [['$', '$'], ['\\(', '\\)']];
-                displayMath = [['$$', '$$'], ['\\[', '\\]'], ['|', '|']];
-                break;
             case "default":
             default:
                 inlineMath = [['$', '$'], ['\\(', '\\)']];
@@ -359,8 +355,7 @@ var displayMath = ${JSON.stringify(displayMath)};`;
         const htmlCategories: string = re.parse.categorieshtml?.["*"] ? "<hr />" + re.parse.categorieshtml?.["*"] : "";
         
         // Place MathJax script before closing body tag
-        const mathJaxScript = enableMathJax ? `<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/${mathJaxConfig}.js"></script>
-<script>
+        const mathJaxScript = enableMathJax ? `<script>
 ${delimiterConfig}
 window.MathJax = {
   tex: {
@@ -369,7 +364,8 @@ window.MathJax = {
   },
   svg: { fontCache: 'global' }
 };
-</script>` : '';
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/${mathJaxConfig}.js"></script>` : '';
         const htmlEnd = mathJaxScript + `</body></html>`;
 
         const html: string = htmlHead + htmlText + htmlCategories + htmlEnd;

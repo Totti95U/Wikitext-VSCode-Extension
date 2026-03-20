@@ -11,15 +11,25 @@ comments:
   blockComment: ['<!--', '-->']
 # symbols used as brackets
 brackets:
+  - ['(', ')']
+  - ['{', '}']
   - ['[', ']']
   - ['-{', '}-']
   - ['{|', '|}']
-  - ['{{', '}}']
+
+colorizedBracketPairs:
   - ['{{{', '}}}']
+  - ['{{', '}}']
+  - ['(', ')']
+  - ['[', ']']
+  - ['{', '}']
 # symbols that are auto closed when typing
 autoClosingPairs:
   - ['{', '}']
   - ['[', ']']
+  - ['$$', '$$']
+  - ['\\(', '\\)']
+  - ['\\[', '\\]']
   - ['-{', '}-']
   - ['<!--', '-->']
   # more tags: https://www.mediawiki.org/wiki/Parser_extension_tags

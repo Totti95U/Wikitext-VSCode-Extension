@@ -318,13 +318,11 @@
           "default": "default",
           "enum": [
             "default",
-            "ams-only",
-            "extended"
+            "ams-only"
           ],
           "enumDescriptions": [
             "Standard delimiters: $ ... $ for inline, $$ ... $$ for display, and \\( ... \\) / \\[ ... \\] variants",
-            "AMS delimiters only: \\( ... \\) for inline, \\[ ... \\] for display",
-            "Extended delimiters: all standard delimiters plus single | for display math"
+            "AMS delimiters only: \\( ... \\) for inline, \\[ ... \\] for display"
           ],
           "description": "Choose the MathJax delimiters to use for math expressions in Wikitext"
         }

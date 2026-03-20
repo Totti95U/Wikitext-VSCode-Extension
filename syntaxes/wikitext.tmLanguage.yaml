@@ -23,6 +23,7 @@ repository:
       - include: '#argument'
       - include: '#template'
       - include: '#convert'
+      - include: '#mathjax'
       - include: '#list'
       - include: '#table'
       - include: '#font-style'
@@ -318,6 +319,73 @@ repository:
               2:
                 name: keyword.operator.wikitext
           - include: $self
+      mathjax:
+        patterns:
+          - include: '#mathjax-block-dollar'
+          - include: '#mathjax-block-bracket'
+          - include: '#mathjax-inline-paren'
+          - include: '#mathjax-inline-dollar'
+        repository:
+          mathjax-block-dollar:
+            begin: (?<!\\)(\$\$)(?!\$)
+            beginCaptures:
+              1:
+                name: punctuation.definition.string.begin.math.wikitext
+            end: (?<!\\)(\$\$)
+            endCaptures:
+              1:
+                name: punctuation.definition.string.end.math.wikitext
+            contentName: text.tex.latex meta.embedded.block.latex
+            patterns:
+              - match: '(\\(?:def|gdef|edef|xdef|let|newcommand|renewcommand|providecommand|DeclareMathOperator\*?|begin|end|if|else|fi|csname|endcsname|expandafter|noexpand|futurelet|begingroup|endgroup|global))\b'
+                name: keyword.control.math.meta.wikitext
+              - match: '(\\[A-Za-z@]+\*?)'
+                name: entity.name.function.math.wikitext
+          mathjax-block-bracket:
+            begin: (?<!\\)(\\\[)
+            beginCaptures:
+              1:
+                name: punctuation.definition.string.begin.math.wikitext
+            end: (?<!\\)(\\\])
+            endCaptures:
+              1:
+                name: punctuation.definition.string.end.math.wikitext
+            contentName: text.tex.latex meta.embedded.block.latex
+            patterns:
+              - match: '(\\(?:def|gdef|edef|xdef|let|newcommand|renewcommand|providecommand|DeclareMathOperator\*?|begin|end|if|else|fi|csname|endcsname|expandafter|noexpand|futurelet|begingroup|endgroup|global))\b'
+                name: keyword.control.math.meta.wikitext
+              - match: '(\\[A-Za-z@]+\*?)'
+                name: entity.name.function.math.wikitext
+          mathjax-inline-paren:
+            begin: (?<!\\)(\\\()
+            beginCaptures:
+              1:
+                name: punctuation.definition.string.begin.math.wikitext
+            end: (?<!\\)(\\\))
+            endCaptures:
+              1:
+                name: punctuation.definition.string.end.math.wikitext
+            contentName: text.tex.latex meta.embedded.inline.latex
+            patterns:
+              - match: '(\\(?:def|gdef|edef|xdef|let|newcommand|renewcommand|providecommand|DeclareMathOperator\*?|begin|end|if|else|fi|csname|endcsname|expandafter|noexpand|futurelet|begingroup|endgroup|global))\b'
+                name: keyword.control.math.meta.wikitext
+              - match: '(\\[A-Za-z@]+\*?)'
+                name: entity.name.function.math.wikitext
+          mathjax-inline-dollar:
+            begin: (?<![\\\w\$])(\$)(?![\$\s\d])
+            beginCaptures:
+              1:
+                name: punctuation.definition.string.begin.math.wikitext
+            end: (?<![\\\s])(\$)(?![\$\w])
+            endCaptures:
+              1:
+                name: punctuation.definition.string.end.math.wikitext
+            contentName: text.tex.latex meta.embedded.inline.latex
+            patterns:
+              - match: '(\\(?:def|gdef|edef|xdef|let|newcommand|renewcommand|providecommand|DeclareMathOperator\*?|begin|end|if|else|fi|csname|endcsname|expandafter|noexpand|futurelet|begingroup|endgroup|global))\b'
+                name: keyword.control.math.meta.wikitext
+              - match: '(\\[A-Za-z@]+\*?)'
+                name: entity.name.function.math.wikitext
       heading:
         name: markup.heading.wikitext
         match: '^(={1,6})\s*(.+?)\s*(\1)$'
@@ -2414,6 +2482,9 @@ repository:
                 name: entity.name.tag.wikitext
               3:
                 name: punctuation.definition.tag.end.wikitext
-            contentName: meta.embedded.block.latex
+            contentName: text.tex.latex meta.embedded.block.latex
             patterns:
-              - include: text.html.markdown.math#math
+              - match: '(\\(?:def|gdef|edef|xdef|let|newcommand|renewcommand|providecommand|DeclareMathOperator\*?|begin|end|if|else|fi|csname|endcsname|expandafter|noexpand|futurelet|begingroup|endgroup|global))\b'
+                name: keyword.control.math.meta.wikitext
+              - match: '(\\[A-Za-z@]+\*?)'
+                name: entity.name.function.math.wikitext

@@ -7,6 +7,7 @@ import * as vscode from 'vscode';
 import { closeEditorFactory } from './export_command/wikimedia_function/page';
 import { WikitextCommandRegistrar } from './export_command/commandRegistrar';
 import { client, restartLspFactory } from './export_command/vscode_function/wikiparser';
+import { registerMathDelimiterHighlighter } from './export_command/vscode_function/mathDelimiterHighlight';
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
     function showUnsupportedMessageFactory() {
@@ -16,6 +17,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }
 
     console.log("Wikitext Extension is active.");
+    registerMathDelimiterHighlighter(context);
 
     const commandRegister = new WikitextCommandRegistrar(context, true);
     // Bot
